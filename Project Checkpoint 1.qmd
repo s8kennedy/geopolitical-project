@@ -1,0 +1,42 @@
+---
+title: "Project Checkpoint 1"
+author: "Sasha Kennedy"
+format: html
+---
+I selected the Geopolitical: Government Types data as my first choice data set. 
+
+## Describe the context of the data
+
+The data gives information about democracies and dictatorships across the world and how this has changed over time. The data set has data from 208 countries from 1950-2020, with each observation being for a country in a given year. The variables give information about the type of government/regime, being democracy or dictatorship (monarchy) and further descriptors of the government set-up. These include information about leaders, structures, colonial status, electoral/election systems, and dates. Because many of the variables are tied back to the type of government, there are many missing observations (NAs): if the observation (a year in country) is a democracy, has NAs for the variables relating to monarchy/dictatorship. 
+
+The data is based on Cheibub, Ghandi, and Vreeland's analysis from their 2010 article "Democracy and Dictatorship Revisited" where they classify regimes as democratic or dictatorships. Analyzing the data set will be helpful in analyzing trends of democracy and changes in government/regime type across the world over time. It also will reveal the variation within and between countries over time in how these systems are set up and operate.
+
+## Explain what cleaning has been done to the data
+
+1. The function clean_names() from the janitor package is first used to standardize the column names, converting them to a uniform format (variable_name) with no special characters and ensuring uniqueness. 
+2. The desired columns are selected and the names are further cleaned manually, simplifying and clarifying the names.
+3. Missing data is handled (using mutate) for the election_month column: any ?s are converted to NA.
+4. The column election_month is split into election_month and election_year with separate_wider_regex.
+5. Using mutate, a new column, electoral_category, is created that give labels to/recodes electoral_category_index (0-3). With the .after argument, the new column is placed after the original (electoral_category_index).
+6. Using mutate, three more cleaning steps happen at once. First, str_squish removes extra spaces (leading, trailing, and in between) for election_month. Second, with across, as.integer is applied to several columns (ending with "_index", containing "year", or ending with "_members", and then also parliament_chambers), converting years or other numbers to be integers. Similarly, the third step also uses across to apply as.logical to columns starting with "is_" or "has_", converting them to logical T/F values.
+
+## At least two research questions that could be addressed with these data
+
+1. What is the distribution of government types across the world?
+2. How has this (distribution of govenment types) changed over time (from 1950 to 2020)?
+3. Is there a global trend towards a specific government type? Do democratic regimes become more common over time?
+
+I'm really interested in the variable spatial_democracy (average of geographical neighbors' Democracy score):
+
+4. Is there a correlation between this score and a country's government type (regime_category_index)?
+5. Is spatial_democracy correlated with changes to becoming democratic?
+
+## At least two research questions that could be addressed using supplemental data
+
+1. How does government type relate to variables like GDP, social progress index, and happiness scores? More specifically, is regime type associated with economic and social prosperity?
+2. Is government type correlated with independent and interdependent (individual and collectivist) cultures?
+
+## Sketches of visualizations that could be made to address the research questions posed above
+
+![Visualization Sketches](77604.jpg)
+
